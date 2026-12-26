@@ -19,19 +19,19 @@ public:
     DataProcessor(std::initializer_list<double> data);
     DataProcessor(int count, double start);
 
-    [[nodiscard]] int size() const;
-    [[nodiscard]] bool empty() const;
-    [[nodiscard]] const std::vector<double>& getData() const;
+    int size() const;
+    bool empty() const;
+    const std::vector<double>& getData() const;
 
-    [[nodiscard]] double sum() const;
-    [[nodiscard]] double product() const;
+    double sum() const;
+    double product() const;
     double average() const;
     double min() const;
     double max() const;
-    [[nodiscard]] int countIf(const Predicate& predicate) const;
-    [[nodiscard]] bool allOf(const Predicate& predicate) const;
-    [[nodiscard]] bool anyOf(const Predicate& predicate) const;
-    [[nodiscard]] bool noneOf(const Predicate& predicate) const;
+    int countIf(const Predicate& predicate) const;
+    bool allOf(const Predicate& predicate) const;
+    bool anyOf(const Predicate& predicate) const;
+    bool noneOf(const Predicate& predicate) const;
     double findIf(const Predicate& predicate) const;
     double innerProduct(const DataProcessor& other) const;
 
@@ -40,9 +40,9 @@ public:
     void partialSort(int count);
     void nthElement(int index);
     void applyTransform(const Transform& transform);
-    [[nodiscard]] DataProcessor transformed(const Transform& transform) const;
-    [[nodiscard]] DataProcessor partialSums() const;
-    [[nodiscard]] DataProcessor filter(const Predicate& predicate) const;
+    DataProcessor transformed(const Transform& transform) const;
+    DataProcessor partialSums() const;
+    DataProcessor filter(const Predicate& predicate) const;
     void replaceIf(const Predicate& predicate, double value);
     void fill(double value);
     void generate(int count, const Generator& generator);
@@ -53,7 +53,7 @@ public:
     void rotate(int offset);
     int partition(const Predicate& predicate);
     int stablePartition(const Predicate& predicate);
-    [[nodiscard]] std::string toString(const std::string& delimiter = ", ") const;
+    std::string toString(const std::string& delimiter = ", ") const;
 
 private:
     std::vector<double> data_;
