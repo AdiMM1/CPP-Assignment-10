@@ -20,7 +20,7 @@ std::size_t checkedSize(int count) {
 
 } // namespace
 
-// TODO (completed): Build the numeric container, including an iota sequence.
+
 DataProcessor::DataProcessor(std::vector<double> data) : data_(std::move(data)) {}
 
 DataProcessor::DataProcessor(std::initializer_list<double> data) : data_(data) {}
@@ -41,7 +41,6 @@ const std::vector<double>& DataProcessor::getData() const {
     return data_;
 }
 
-// TODO (completed): Numeric algorithms and queries.
 double DataProcessor::sum() const {
     return std::accumulate(data_.begin(), data_.end(), 0.0);
 }
@@ -102,7 +101,6 @@ double DataProcessor::innerProduct(const DataProcessor& other) const {
     return std::inner_product(data_.begin(), data_.end(), other.data_.begin(), 0.0);
 }
 
-// TODO (completed): Sorting and selection algorithms.
 void DataProcessor::sort() {
     std::sort(data_.begin(), data_.end());
 }
@@ -113,7 +111,7 @@ void DataProcessor::sort(const Comparator& comparator) {
 
 void DataProcessor::partialSort(int count) {
     if (count < 0 || checkedSize(count) > data_.size()) {
-        throw std::invalid_argument("Partial sort count out of range");
+         throw std::invalid_argument("Partial sort count out of range");
     }
     std::partial_sort(data_.begin(), std::next(data_.begin(), count), data_.end());
 }
@@ -125,7 +123,6 @@ void DataProcessor::nthElement(int index) {
     std::nth_element(data_.begin(), std::next(data_.begin(), index), data_.end());
 }
 
-// TODO (completed): Transform, filter, replace, fill and generate.
 void DataProcessor::applyTransform(const Transform& transform) {
     std::transform(data_.begin(), data_.end(), data_.begin(), transform);
 }
@@ -161,7 +158,6 @@ void DataProcessor::generate(int count, const Generator& generator) {
     std::generate(data_.begin(), data_.end(), generator);
 }
 
-// TODO (completed): Erase-remove idiom and changes to element order.
 int DataProcessor::removeIf(const Predicate& predicate) {
     const auto originalSize = size();
     data_.erase(std::remove_if(data_.begin(), data_.end(), predicate), data_.end());
@@ -198,7 +194,6 @@ int DataProcessor::stablePartition(const Predicate& predicate) {
     return static_cast<int>(std::distance(data_.begin(), middle));
 }
 
-// TODO (completed): Format without a trailing separator.
 std::string DataProcessor::toString(const std::string& delimiter) const {
     if (empty()) {
         return {};

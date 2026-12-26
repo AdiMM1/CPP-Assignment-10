@@ -7,7 +7,6 @@
 namespace datatools {
 namespace {
 
-// TODO (completed): Sort both copies before invoking a set algorithm.
 template <typename T, typename Operation>
 std::vector<T> combine(std::vector<T> first, std::vector<T> second, Operation operation) {
     std::sort(first.begin(), first.end());
@@ -35,7 +34,6 @@ std::vector<T> intersectionOf(std::vector<T> first, std::vector<T> second) {
 
 } // namespace
 
-// TODO (completed): Set operations for integer and string sequences.
 std::vector<int> setUnion(std::vector<int> first, std::vector<int> second) {
     return unionOf(std::move(first), std::move(second));
 }

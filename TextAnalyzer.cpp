@@ -45,7 +45,6 @@ bool shorter(const std::string& first, const std::string& second) {
 
 TextAnalyzer::TextAnalyzer(std::string text) : text_(std::move(text)) {}
 
-// TODO (completed): Character queries.
 int TextAnalyzer::countVowels() const {
     return static_cast<int>(std::count_if(text_.begin(), text_.end(), isVowel));
 }
@@ -78,7 +77,6 @@ bool TextAnalyzer::hasDigits() const {
     return std::any_of(text_.begin(), text_.end(), isDigit);
 }
 
-// TODO (completed): Return transformed text without modifying the source.
 std::string TextAnalyzer::toUpper() const {
     std::string result = text_;
     std::transform(result.begin(), result.end(), result.begin(), upperChar);
@@ -115,7 +113,6 @@ std::string TextAnalyzer::replaceChar(char from, char replacement) const {
     return result;
 }
 
-// TODO (completed): Split by whitespace using input stream iterators.
 std::vector<std::string> TextAnalyzer::getWords() const {
     std::istringstream input(text_);
     return {std::istream_iterator<std::string>(input), std::istream_iterator<std::string>()};

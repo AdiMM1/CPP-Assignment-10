@@ -13,13 +13,10 @@ namespace datatools {
 std::vector<std::vector<int>> allPermutations(std::vector<int> data) {
     std::sort(data.begin(), data.end());
     std::vector<std::vector<int>> result;
-
     result.push_back(data);
-
     while (std::next_permutation(data.begin(), data.end())) {
         result.push_back(data);
     }
-
     return result;
 }
 
@@ -31,7 +28,6 @@ bool prevPermutation(std::vector<int>& data) {
     return std::prev_permutation(data.begin(), data.end());
 }
 
-// TODO (completed): IO iterators, including filtered output.
 void printWithIterator(const std::vector<int>& data, std::ostream& output,
                        const std::string& delimiter) {
     std::copy(data.begin(), data.end(), std::ostream_iterator<int>(output, delimiter.c_str()));
@@ -52,7 +48,6 @@ void printFiltered(const std::vector<int>& data, std::ostream& output,
                  std::ostream_iterator<int>(output, delimiter.c_str()), predicate);
 }
 
-// TODO (completed): Algorithms from <numeric>.
 std::vector<int> generateSequence(int count, int start) {
     if (count < 0) {
         throw std::invalid_argument("Count cannot be negative");
@@ -75,7 +70,6 @@ int dotProduct(const std::vector<int>& first, const std::vector<int>& second) {
     return std::inner_product(first.begin(), first.end(), second.begin(), 0);
 }
 
-// TODO (completed): Erase-remove idiom, including adjacent duplicates.
 int eraseValue(std::vector<int>& data, int value) {
     const auto oldSize = data.size();
     data.erase(std::remove(data.begin(), data.end(), value), data.end());

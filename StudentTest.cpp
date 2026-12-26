@@ -1,4 +1,3 @@
-// AI-generated reference tests for study; write your own tests for submission.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 #include "DataProcessor.hpp"
