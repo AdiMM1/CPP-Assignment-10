@@ -10,28 +10,28 @@ class TextAnalyzer {
 public:
     explicit TextAnalyzer(std::string text = "");
 
-    [[nodiscard]] int countVowels() const;
-    [[nodiscard]] int countConsonants() const;
-    [[nodiscard]] int countDigits() const;
-    [[nodiscard]] int countSpaces() const;
-    [[nodiscard]] int countChar(char character) const;
-    [[nodiscard]] bool isAlphaOnly() const;
-    [[nodiscard]] bool hasDigits() const;
+    int countVowels() const;
+    int countConsonants() const;
+    int countDigits() const;
+    int countSpaces() const;
+    int countChar(char character) const;
+    bool isAlphaOnly() const;
+    bool hasDigits() const;
 
-    [[nodiscard]] std::string toUpper() const;
-    [[nodiscard]] std::string toLower() const;
-    [[nodiscard]] std::string reversed() const;
-    [[nodiscard]] std::string removeDigits() const;
-    [[nodiscard]] std::string removeVowels() const;
-    [[nodiscard]] std::string replaceChar(char from, char replacement) const;
-    [[nodiscard]] std::vector<std::string> getWords() const;
-    [[nodiscard]] std::vector<std::string> getUniqueWords() const;
-    [[nodiscard]] std::map<std::string, int> getWordFrequency() const;
-    [[nodiscard]] std::string longestWord() const;
-    [[nodiscard]] std::string shortestWord() const;
-    [[nodiscard]] std::vector<std::string> wordsSortedByLength() const;
-    [[nodiscard]] std::vector<std::string> wordsLongerThan(int length) const;
-    [[nodiscard]] std::string joinWords(const std::string& delimiter) const;
+    std::string toUpper() const;
+    std::string toLower() const;
+    std::string reversed() const;
+    std::string removeDigits() const;
+    std::string removeVowels() const;
+    std::string replaceChar(char from, char replacement) const;
+    std::vector<std::string> getWords() const;
+    std::vector<std::string> getUniqueWords() const;
+    std::map<std::string, int> getWordFrequency() const;
+    std::string longestWord() const;
+    std::string shortestWord() const;
+    std::vector<std::string> wordsSortedByLength() const;
+    std::vector<std::string> wordsLongerThan(int length) const;
+    std::string joinWords(const std::string& delimiter) const;
 
 private:
     std::string text_;
